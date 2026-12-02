@@ -1,0 +1,28 @@
+{
+  "source_id": "P2",
+  "doi": "10.0000/synthetic.p2",
+  "title": "Synthetic catalyst study two",
+  "authors": ["Synthetic Author B"],
+  "license": "CC0-1.0 synthetic fixture",
+  "role": "secondary",
+  "paragraphs": [
+    {
+      "source_id": "P2",
+      "paragraph_id": "B1",
+      "section": "Methods",
+      "text": "Alpha catalyst sample AC-2 was prepared by impregnation at 300 C."
+    },
+    {
+      "source_id": "P2",
+      "paragraph_id": "B2",
+      "section": "Results",
+      "text": "AC-2 achieved a methane conversion of 31% at 450 C."
+    },
+    {
+      "source_id": "P2",
+      "paragraph_id": "B3",
+      "section": "Discussion",
+      "text": "The generic porous catalyst family does not imply identical samples."
+    }
+  ]
+}
