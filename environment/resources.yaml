@@ -1,0 +1,93 @@
+# Resource entry point for the evaluator.
+# All bundled paths are relative to the directory containing SKILL.md.
+challenge:
+  id: product-arena-10-760d1a0b
+  title: 阅读15｜文献知识图谱构建
+  track: literature-reading
+  family: evidence-graph
+
+skill:
+  name: literature-evidence-graph
+  version: 1.0.0
+  entry: SKILL.md
+  license: MIT
+
+runtime:
+  python: ">=3.10"
+  notes: "Standard library only. No network dependency. Optional pdftotext is used only for diagnostics; PDF text without source-native paragraph IDs is not assigned invented locators."
+  optional_external_tools:
+    - pdftotext
+
+bundled:
+  scripts:
+    - scripts/kg.py
+    - scripts/self_check.py
+  schemas:
+    - schemas/extraction.schema.json
+    - schemas/queries.schema.json
+  references:
+    - references/ontology.md
+    - references/interface.md
+  examples:
+    - examples/mini/README.md
+    - examples/mini/case.json
+    - examples/mini/task.md
+    - examples/mini/corpus-manifest.json
+    - examples/mini/primary-material.json
+    - examples/mini/secondary-material.json
+    - examples/mini/extraction.example.json
+    - examples/mini/queries.example.json
+  runtime_resources:
+    - environment/resources.yaml
+    - README.md
+    - LICENSE.txt
+
+io:
+  input: /input
+  work: /app/work
+  output: /app/output
+  required_output_files:
+    - result.json
+  produced_artifacts:
+    - result.json
+    - graph.json
+    - graph.graphml
+    - nodes.csv
+    - edges.csv
+    - graph.md
+    - query-results.json
+    - evidence-index.json
+    - coverage.json
+    - validation-report.json
+    - quality-report.json
+  entry_script: scripts/kg.py
+  quality_gate_script: scripts/self_check.py
+  workflow:
+    - scripts/kg.py inspect writes corpus-index.json, extraction-template.json, queries-template.json, and an honest result skeleton
+    - the executing Agent reads the actual papers and writes extraction.json and queries.json
+    - scripts/kg.py build validates evidence and executes every query
+    - scripts/self_check.py independently verifies the result and synchronizes success/partial status
+
+constraints:
+  text_files_max: 50
+  per_file_bytes_max: 512000
+  total_bytes_max: 2097152
+  symlinks: false
+  prepared_answers: false
+  model_requests_budget: 64
+  wall_time_seconds: 900
+  tokens_per_response: 16384
+
+platform_tools_not_bundled:
+  - interface-example
+  - execution-contract
+  - scientific-python
+  - scientific-tools-provenance
+  - official-deepseek-harness
+  - pdf-text-tool
+  - pdf-render-tool
+  - ocr-tool
+  - latex-compiler
+  - office-renderer
+  - browser-automation
+  - font-discovery
