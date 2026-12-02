@@ -1,0 +1,20 @@
+{
+  "papers": [
+    {
+      "source_id": "P1",
+      "doi": "10.0000/synthetic.p1",
+      "title": "Synthetic catalyst study one",
+      "authors": ["Synthetic Author A"],
+      "license": "CC0-1.0 synthetic fixture",
+      "role": "primary"
+    },
+    {
+      "source_id": "P2",
+      "doi": "10.0000/synthetic.p2",
+      "title": "Synthetic catalyst study two",
+      "authors": ["Synthetic Author B"],
+      "license": "CC0-1.0 synthetic fixture",
+      "role": "secondary"
+    }
+  ]
+}
