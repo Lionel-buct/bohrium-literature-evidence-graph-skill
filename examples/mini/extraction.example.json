@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0",
+  "case_id": "synthetic-mini-two-papers",
+  "alignment_status": "decisions_recorded",
+  "uncertainty_status": "items_recorded",
+  "nodes": [
+    {
+      "node_id": "P1:AC1",
+      "name": "Alpha catalyst sample",
+      "entity_type": "material_instance",
+      "scope": "instance",
+      "aliases": ["AC-1"],
+      "evidence": [
+        {"source_id": "P1", "paragraph_id": "A1", "quote": "Alpha catalyst sample AC-1 was prepared by sol-gel synthesis at 450 C."}
+      ]
+    },
+    {
+      "node_id": "P2:AC2",
+      "name": "Alpha catalyst sample",
+      "entity_type": "material_instance",
+      "scope": "instance",
+      "aliases": ["AC-2"],
+      "evidence": [
+        {"source_id": "P2", "paragraph_id": "B1", "quote": "Alpha catalyst sample AC-2 was prepared by impregnation at 300 C."}
+      ]
+    },
+    {
+      "node_id": "P1:MC",
+      "name": "methane conversion",
+      "entity_type": "metric",
+      "scope": "generic_concept",
+      "aliases": ["CH4 conversion"],
+      "evidence": [
+        {"source_id": "P1", "paragraph_id": "A2", "quote": "AC-1 achieved a methane conversion of 42% at 500 C."}
+      ]
+    },
+    {
+      "node_id": "P2:MC",
+      "name": "methane conversion",
+      "entity_type": "metric",
+      "scope": "generic_concept",
+      "aliases": ["CH4 conversion"],
+      "evidence": [
+        {"source_id": "P2", "paragraph_id": "B2", "quote": "AC-2 achieved a methane conversion of 31% at 450 C."}
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "edge_id": "P1:E1",
+      "subject_id": "P1:AC1",
+      "predicate": "reports_value",
+      "object_id": "P1:MC",
+      "polarity": "positive",
+      "claim_status": "own_result",
+      "evidence_strength": "direct",
+      "qualifiers": {"sample": "AC-1", "temperature": "500 C", "value": "42%"},
+      "evidence": [
+        {"source_id": "P1", "paragraph_id": "A2", "quote": "AC-1 achieved a methane conversion of 42% at 500 C."}
+      ]
+    },
+    {
+      "edge_id": "P2:E1",
+      "subject_id": "P2:AC2",
+      "predicate": "reports_value",
+      "object_id": "P2:MC",
+      "polarity": "positive",
+      "claim_status": "own_result",
+      "evidence_strength": "direct",
+      "qualifiers": {"sample": "AC-2", "temperature": "450 C", "value": "31%"},
+      "evidence": [
+        {"source_id": "P2", "paragraph_id": "B2", "quote": "AC-2 achieved a methane conversion of 31% at 450 C."}
+      ]
+    }
+  ],
+  "alignments": [
+    {
+      "alignment_id": "AL1",
+      "left_node_id": "P1:AC1",
+      "right_node_id": "P2:AC2",
+      "decision": "distinct",
+      "rationale": "Both use the generic label Alpha catalyst sample but are different instances prepared by different routes at different temperatures.",
+      "evidence": [
+        {"source_id": "P1", "paragraph_id": "A1", "quote": "Alpha catalyst sample AC-1 was prepared by sol-gel synthesis at 450 C."},
+        {"source_id": "P2", "paragraph_id": "B1", "quote": "Alpha catalyst sample AC-2 was prepared by impregnation at 300 C."}
+      ]
+    },
+    {
+      "alignment_id": "AL2",
+      "left_node_id": "P1:MC",
+      "right_node_id": "P2:MC",
+      "decision": "merge",
+      "rationale": "Both papers use the same generic metric concept, methane conversion. Their sample-specific values remain separate in edge qualifiers.",
+      "evidence": [
+        {"source_id": "P1", "paragraph_id": "A2", "quote": "AC-1 achieved a methane conversion of 42% at 500 C."},
+        {"source_id": "P2", "paragraph_id": "B2", "quote": "AC-2 achieved a methane conversion of 31% at 450 C."}
+      ]
+    }
+  ],
+  "uncertainties": [
+    {
+      "uncertainty_id": "U1",
+      "kind": "not_directly_comparable",
+      "statement": "The two conversion values use different temperatures and catalyst preparation routes and are not combined into a cross-paper ranking.",
+      "evidence": [],
+      "manual_handoff": "Compare only after a common protocol is available."
+    }
+  ],
+  "conflicts": []
+}
