@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Executable graph queries",
+  "type": "object",
+  "required": ["queries"],
+  "properties": {
+    "queries": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": ["query_id", "question", "type", "parameters"],
+        "properties": {
+          "query_id": {"type": "string", "minLength": 1},
+          "question": {"type": "string", "minLength": 1},
+          "task_requirement": {"type": "string"},
+          "task_quote": {"type": "string"},
+          "type": {"enum": ["neighbors", "relation", "path", "search"]},
+          "parameters": {
+            "type": "object",
+            "description": "neighbors: node_id, direction both|in|out, optional predicate. relation: any of subject_id, object_id, predicate. path: from_node_id, to_node_id, max_depth 1..8. search: text, optional entity_type."
+          },
+          "undetermined": {
+            "type": "array",
+            "items": {"type": "string"}
+          }
+        },
+        "additionalProperties": true
+      }
+    }
+  }
+}
