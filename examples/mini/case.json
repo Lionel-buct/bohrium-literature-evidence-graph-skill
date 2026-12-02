@@ -1,0 +1,16 @@
+{
+  "case_id": "synthetic-mini-two-papers",
+  "synthetic": true,
+  "corpus_id": "synthetic-demo-corpus-v1",
+  "material_version": "demo-1",
+  "output_contract": {
+    "case_id": "input identifier",
+    "entities": "evidence-bound entity nodes",
+    "relations": "directed evidence-bound relation edges",
+    "queries": "at least three executed queries",
+    "evidence": "source_id, paragraph_id, and verbatim quote index",
+    "merge_log": "cross-paper merge/distinct/uncertain decisions",
+    "uncertainty": "unreported or undecided items",
+    "status": "success | partial | unable_to_judge | unsupported"
+  }
+}
