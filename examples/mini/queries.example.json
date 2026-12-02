@@ -1,0 +1,31 @@
+{
+  "queries": [
+    {
+      "query_id": "Q1",
+      "question": "What evidence is attached to the P1 catalyst sample?",
+      "task_requirement": "Keep the two catalyst samples separate while returning evidence.",
+      "task_quote": "Keep the two catalyst samples separate",
+      "type": "neighbors",
+      "parameters": {"node_id": "P1:AC1", "direction": "out"},
+      "undetermined": []
+    },
+    {
+      "query_id": "Q2",
+      "question": "Which graph edges report a methane conversion value?",
+      "task_requirement": "Merge only the generic metric concept and retain each source value.",
+      "task_quote": "merge only the generic metric concept",
+      "type": "relation",
+      "parameters": {"predicate": "reports_value"},
+      "undetermined": ["The values are not directly comparable because sample conditions differ."]
+    },
+    {
+      "query_id": "Q3",
+      "question": "Which catalyst records contain the shared surface form?",
+      "task_requirement": "Execute a real graph search and retain provenance.",
+      "task_quote": "execute at least three real queries",
+      "type": "search",
+      "parameters": {"text": "Alpha catalyst sample"},
+      "undetermined": []
+    }
+  ]
+}
