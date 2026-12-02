@@ -1,0 +1,28 @@
+{
+  "source_id": "P1",
+  "doi": "10.0000/synthetic.p1",
+  "title": "Synthetic catalyst study one",
+  "authors": ["Synthetic Author A"],
+  "license": "CC0-1.0 synthetic fixture",
+  "role": "primary",
+  "paragraphs": [
+    {
+      "source_id": "P1",
+      "paragraph_id": "A1",
+      "section": "Methods",
+      "text": "Alpha catalyst sample AC-1 was prepared by sol-gel synthesis at 450 C."
+    },
+    {
+      "source_id": "P1",
+      "paragraph_id": "A2",
+      "section": "Results",
+      "text": "AC-1 achieved a methane conversion of 42% at 500 C."
+    },
+    {
+      "source_id": "P1",
+      "paragraph_id": "A3",
+      "section": "Discussion",
+      "text": "The generic porous catalyst family includes many distinct samples."
+    }
+  ]
+}
